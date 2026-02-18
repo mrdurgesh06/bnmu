@@ -1,0 +1,58 @@
+<!-- Navigation Bar -->
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    
+    <!-- Left: Logo & Brand -->
+    <div class="nav-brand">
+      <div class="nav-logo-wrapper">
+        <img src="assets/images/university-logo.png" alt="BNMU Logo" class="nav-logo-img">
+      </div>
+      <span class="nav-brand-text">BNMU Portal</span>
+    </div>
+
+    <!-- Center: Navigation Links (Desktop) -->
+    <div class="nav-links">
+      <a class="nav-link" (click)="navigateTo('home')">Home</a>
+      <a class="nav-link" (click)="navigateTo('about')">About</a>
+      <a class="nav-link" (click)="navigateTo('services')">Services</a>
+      <a class="nav-link" (click)="navigateTo('contact')">Contact</a>
+    </div>
+
+    <!-- Right: Actions -->
+    <div class="nav-actions">
+      <button class="nav-icon-button" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button class="nav-hamburger" (click)="toggleMobileMenu()" aria-label="Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" [class.active]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" [class.active]="isMobileMenuOpen">
+  <div class="mobile-menu-header">
+    <span class="mobile-menu-title">Menu</span>
+    <button class="mobile-menu-close" (click)="closeMobileMenu()" aria-label="Close Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <line x1="18" y1="6" x2="6" y2="18" stroke-width="2" stroke-linecap="round"/>
+        <line x1="6" y1="6" x2="18" y2="18" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="mobile-menu-links">
+    <a class="mobile-menu-link" (click)="navigateTo('home')">Home</a>
+    <a class="mobile-menu-link" (click)="navigateTo('about')">About</a>
+    <a class="mobile-menu-link" (click)="navigateTo('services')">Services</a>
+    <a class="mobile-menu-link" (click)="navigateTo('contact')">Contact</a>
+  </div>
+</div>

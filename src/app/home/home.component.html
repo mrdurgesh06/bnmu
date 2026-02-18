@@ -1,0 +1,74 @@
+<div class="portal-container" [class.loaded]="isLoaded">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      
+      <!-- University Logo -->
+      <div class="hero-logo-container">
+        <img src="assets/images/university-logo.png" alt="BNMU University Logo" class="hero-logo-img">
+      </div>
+
+      <h1 class="hero-title">Online University Payment Portal</h1>
+      <p class="hero-subtitle">Admission, Registration & Examination Fee Management System</p>
+      <button class="primary-button" (click)="handlePortalAccess()">
+        Student Portal UMIS 
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="5" y1="12" x2="19" y2="12" stroke-width="2" stroke-linecap="round"/>
+          <polyline points="12 5 19 12 12 19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard-section">
+    <div class="dashboard-container">
+      <div class="cards-grid">
+        <div 
+          *ngFor="let card of actionCards" 
+          class="action-card"
+          [class.highlighted]="card.isHighlighted"
+          (click)="handleCardClick(card)"
+        >
+          <div class="card-badge" *ngIf="card.badge">{{ card.badge }}</div>
+          <div class="card-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+              <path [attr.d]="getIconPath(card.icon)" fill="currentColor"/>
+            </svg>
+          </div>
+          <h3 class="card-title">{{ card.title }}</h3>
+          <p class="card-description">{{ card.description }}</p>
+          <button class="card-button">
+            {{ card.actionText }}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <line x1="5" y1="12" x2="19" y2="12" stroke-width="2" stroke-linecap="round"/>
+              <polyline points="12 5 19 12 12 19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="features-container">
+      <div class="features-grid">
+        <div *ngFor="let feature of features" class="feature-card">
+          <div class="feature-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+              <path [attr.d]="getIconPath(feature.icon)" fill="currentColor"/>
+            </svg>
+          </div>
+          <h4 class="feature-title">{{ feature.title }}</h4>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Component -->
+  <app-footer></app-footer>
+
+</div>
